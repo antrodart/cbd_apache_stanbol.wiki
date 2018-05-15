@@ -1,0 +1,8 @@
+La integración de Apache Stanbol con Wordpress se realiza mediante el plugin 'Wordbol' (https://github.com/knub/wordbol). Para ello, descargamos el plugin de dicha web, y lo pegamos en la carpeta de plugins de Wordpress (la ruta es wordpress/htdocs/wp-content/plugins).
+
+Para activarlo, basta con entrar en la URL de configuración de plugins de Wordpress (http://localhost:9090/wordpress/wp-admin/plugins.php en nuestro caso), buscarlo y pulsar en activar. Pero no es tan sencillo, ya que antes debemos realizar una configuración previa.
+
+## Archivo config.php.default
+En nuestra carpeta de instalación del plugin de Wordbol podemos encontrar un archivo llamado 'config.php.default', en el que se declaran una serie de variables globales. Debemos configurar 2, 'STANBOL_INSTANCE' y 'GOOGLE_MAPS_API_KEY'. En este último, debemos pegar la API Key de Google Maps que nos proporcione Google, única y secreta para cada proyecto. En el primero, debemos escribir la ruta accesible a nuestro Apache Stanbol; es necesario modificarla ya que por defecto es 'http://localhost:8080/enhancer/chain/wordpress-chain', y nosotros lo tenemos lanzado en 'http://localhost:8080/stanbol/enhancer/chain/wordpress-chain'. 
+
+Una vez hayamos terminado con la configuración de estas variables, es necesario cambiarle el nombre al archivo, que se pasará a llamar 'config.php'. De otro modo, la activación del plugin no funcionaría. Esto es debido a que el creador quiere que nosotros realicemos la configuración previa antes de activarlo y que falle.
